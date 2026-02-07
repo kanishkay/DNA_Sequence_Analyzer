@@ -1,142 +1,100 @@
-# DNA Sequence Analysis Project
+# 🧬 DNA Double Helix Simulation 
 
-## Overview
-This Java project simulates the structure and properties of DNA double helix strands by modeling nucleic acids (Adenine, Thymine, Cytosine, and Guanine) and their complementary base pairing. The program analyzes DNA sequences to compute chemical properties and identify structural characteristics.
+📊 A Java-based project that simulates DNA double helix structure and nucleic acid properties, implementing complementary base pairing and calculating chemical properties through object-oriented design.
 
-## Project Structure
+**Project Overview:** This system models DNA strands as complementary helixes (5' to 3' and 3' to 5' directions), representing nucleic acids with their chemical properties. The project demonstrates core OOP principles including encapsulation, composition, and data modeling of biological structures.
 
-The project consists of four main classes:
+---
 
-### 1. `HumanGenome.java`
-Represents general information about a human genome.
+## 📁 Project Structure
 
-**Attributes:**
-- `genomeName` - Name of the genome
-- `numGenes` - Number of genes in the genome
-- `numChromosomes` - Number of chromosomes
-- `numCells` - Number of cells in the body (in trillions)
+- **`DNA.java`**: Core class managing double helix structure with complementary base pairing (A-T, C-G). Handles strand population, molar mass analysis, and density calculations.
+- **`NucleicAcid.java`**: Represents individual nucleotides with properties (name, chemical formula, molar mass, density). Provides getter/setter methods and formatted output.
+- **`HumanGenome.java`**: Models genome-level information including genome name, gene count, chromosome count, and cell count with complete encapsulation.
+- **`DNADriver.java`**: Main driver class that tests DNA functionality with multiple sample strands, demonstrating all implemented features.
 
-**Key Methods:**
-- Constructors for default and parameterized initialization
-- Getter and setter methods for all attributes
-- `print()` - Displays all genome information in a formatted manner
+---
 
-### 2. `NucleicAcid.java`
-Models individual nucleic acid bases with their chemical properties.
+## 🔬 Key Features
 
-**Attributes:**
-- `name` - Name of the nucleic acid (Adenine, Thymine, Cytosine, or Guanine)
-- `chemicalFormula` - Chemical formula of the base
-- `molarMass` - Molar mass in g/mol
-- `density` - Density in g/cm³
+- **Complementary Base Pairing**: Automatically generates complementary strand following Watson-Crick base pairing rules (Adenine↔Thymine, Cytosine↔Guanine).
+- **Chemical Property Modeling**: Stores and manages authentic chemical data for each nucleotide including molecular formula, molar mass (g/mol), and density (g/cm³).
+- **Molar Mass Analysis**: Identifies the nucleotide with highest molar mass across both helices, providing index and strand location.
+- **Density Calculation**: Computes total density of all nucleotides in the complete double helix structure.
+- **Dual Helix Display**: Outputs both LtoR (5'→3') and RtoL (3'→5') helix strands with indexed positions.
+- **Object-Oriented Design**: Implements encapsulation, separation of concerns, and clean architecture principles.
 
-**Key Methods:**
-- Constructors for initialization
-- Getter and setter methods
-- `print()` - Displays chemical properties with proper units
+---
 
-### 3. `DNA.java`
-Represents a complete DNA double helix structure.
+## 🧪 Technical Highlights
 
-**Attributes:**
-- `LtoRHelix` - Array storing nucleic acids for the left-to-right strand
-- `RtoLHelix` - Array storing nucleic acids for the complementary right-to-left strand
+| **Component** | **Implementation** |
+|--------------|-------------------|
+| **Data Structure** | Parallel arrays representing LtoR (5'→3') and RtoL (3'→5') helix strands |
+| **Base Pairing** | Switch-case logic ensuring biochemically accurate complementary pairing |
+| **Encapsulation** | Private fields with public getter/setter methods across all classes |
+| **Chemical Accuracy** | Real molecular formulas and properties for Adenine, Thymine, Cytosine, Guanine |
+| **Analysis Methods** | Statistical operations (max, sum) across nucleotide properties |
+| **Output Formatting** | Printf-based formatted console output with proper units and labels |
 
-**Key Methods:**
-- `LtoRHelixpopulate(String strand)` - Populates both helix arrays based on input DNA sequence, automatically creating complementary base pairs:
-  - A pairs with T
-  - T pairs with A
-  - C pairs with G
-  - G pairs with C
-- `print()` - Displays all nucleic acids in both strands with their properties
-- `highestMolarMass()` - Identifies and displays the nucleic acid with the highest molar mass
-- `totalDensity()` - Calculates and displays the sum of densities for all nucleic acids in both strands
 
-### 4. `DNADriver.java`
-Main driver class that demonstrates the functionality of the DNA analysis system.
+---
 
-**Functionality:**
-- Tests multiple DNA sequences
-- Creates DNA objects from sequence strings
-- Displays complete strand information
-- Analyzes chemical properties (highest molar mass, total density)
+## 🛠️ Technologies Used
 
-## Features
+- **Java** (Core OOP principles, Arrays, String manipulation)
+- **Object-Oriented Design** (Encapsulation, Composition, Data Modeling)
+- **Data Structures** (Parallel arrays for complementary strands)
+- **Biochemistry Modeling** (Watson-Crick base pairing, molecular properties)
 
-- **Automatic Complementary Base Pairing**: The program automatically generates the complementary strand following Watson-Crick base pairing rules
-- **Chemical Property Analysis**: Calculates molar mass and density for each nucleic acid
-- **Data Visualization**: Formatted output displays all strand information clearly
-- **Statistical Analysis**: Identifies maximum molar mass and computes total density across both strands
+---
 
-## Nucleic Acid Properties
+## 🚀 How to Run
 
-The program uses the following chemical properties:
+1. **Compile all Java files:**
+   ```bash
+   javac DNA.java NucleicAcid.java HumanGenome.java DNADriver.java
+   ```
 
-| Base | Formula | Molar Mass (g/mol) | Density (g/cm³) |
-|------|---------|-------------------|-----------------|
-| Adenine | C₅H₅N₅ | 135.13 | 1.600 |
-| Thymine | C₅H₆N₂O₂ | 126.115 | 1.223 |
-| Cytosine | C₄H₅N₃O | 111.10 | 1.550 |
-| Guanine | C₅H₅N₅O | 151.13 | 2.200 |
+2. **Run the driver class:**
+   ```bash
+   java DNADriver
+   ```
 
-## Sample Input/Output
+3. **Expected behavior:**
+   - Processes 5 predefined DNA strands: `"AGCCTAGGATCAG"`, `"AGCCTAGGATCTAGGATCAG"`, `"AGCCTATAGGATCAG"`, `"AAAGCCTAGGATAGGATCAG"`, `"AAAGCCTCTGAGGATAGGATCAG"`
+   - Displays nucleotide properties for both helix strands with indexed positions
+   - Shows molar mass and density analysis for each strand
+   - Separates each strand analysis with clear dividers
 
-**Input DNA Sequence:**
-```
-AGCCTAGGATCAG
-```
+---
 
-**Output:**
-- Displays both helix strands with nucleic acid properties at each position
-- Identifies highest molar mass: Guanine at 151.13 g/mol
-- Calculates total density: 43.188 g/cm³
+## 📚 Class Architecture
 
-## How to Run
+### **NucleicAcid** (Nucleotide Model)
+- **Stores**: name, chemical formula, molar mass, density
+- **Provides**: Complete getter/setter interface, formatted print method
+- **Example**: Adenine (C₅H₅N₅, 135.13 g/mol, 1.600 g/cm³)
 
-1. Compile all Java files:
-```bash
-javac HumanGenome.java NucleicAcid.java DNA.java DNADriver.java
-```
+### **DNA** (Double Helix Manager)
+- **Manages**: Two complementary helix arrays (LtoRHelix, RtoLHelix)
+- **Functions**: Strand population, property analysis, formatted output
+- **Key Methods**: `LtoRHelixpopulate()`, `highestMolarMass()`, `totalDensity()`, `print()`
 
-2. Run the driver class:
-```bash
-java DNADriver
-```
+### **HumanGenome** (Genome Information)
+- **Tracks**: Genome name, gene count, chromosome count, cell count
+- **Purpose**: Demonstrates larger-scale biological data modeling
 
-## Test Cases
+### **DNADriver** (Test Harness)
+- **Tests**: Multiple DNA sequences with varying lengths and compositions
+- **Validates**: All DNA class methods and edge cases
 
-The program includes five test DNA sequences:
-1. `AGCCTAGGATCAG` (13 bases)
-2. `AGCCTAGGATCTAGGATCAG` (20 bases)
-3. `AGCCTATAGGATCAG` (15 bases)
-4. `AAAGCCTAGGATAGGATCAG` (20 bases)
-5. `AAAGCCTCTGAGGATAGGATCAG` (23 bases)
+---
 
-## Learning Objectives
+## 📫 Contact
 
-This project demonstrates:
-- Object-oriented programming principles (encapsulation, constructors, methods)
-- Array manipulation and iteration
-- String processing and character analysis
-- Scientific computation and data modeling
-- Formatted output and data presentation
+**LinkedIn:** [www.linkedin.com/in/kanishkayadvv](https://www.linkedin.com/in/kanishkayadvv)
 
-## Future Enhancements
+**Author:** Kanishka Yadav
 
-Potential improvements could include:
-- RNA transcription simulation
-- Mutation detection and analysis
-- GC content calculation
-- DNA sequence validation
-- Support for ambiguous nucleotide codes
-- Sequence alignment algorithms
-
-## Author Notes
-
-This project was developed as an educational tool to understand DNA structure and practice object-oriented programming in Java. The chemical properties used are approximate values for educational purposes.
-
-## Requirements
-
-- Java Development Kit (JDK) 8 or higher
-- No external libraries required
-
+---
